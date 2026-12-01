@@ -214,7 +214,9 @@ describe("the weather in a campaign", () => {
         });
         expect(today.shows?.parts).toEqual([{ lead: "Cloudy and cold", icon: now.shows?.icon, value: range, figure: "today" }, { facts: ["Light fog this morning", "It may change in the afternoon"] }]);
         expect(today.shows?.data).toEqual(sky);
-        expect(now).toMatchObject({ module: `/pkg/%40rpgengine%2Fweather/${version}/page.js`, figures: { sky: { width: 24, height: 24, mirror: true }, today: { width: 360, height: 72, mirror: true } } });
+        // After the version, the engine may write a print of the page's files, which is its own to change.
+        expect(now.module?.replace(/~[\w-]+\//, "/")).toBe(`/pkg/%40rpgengine%2Fweather/${version}/page.js`);
+        expect(now).toMatchObject({ figures: { sky: { width: 24, height: 24, mirror: true }, today: { width: 360, height: 72, mirror: true } } });
 
         await ok("config", "language", "it");
         await ok("config", "units", "imperial");
