@@ -37,4 +37,4 @@ Raise `version` in `package.json`, commit, and push a tag `v<version>`: the work
 
 ## Licence
 
-Weather by the climate score, by Stefano Caronia, CC BY 4.0; its code is under MIT: see [LICENSE.md](LICENSE.md).
+Weather by the climate score, by Stefano Caronia; the whole package is under MIT: see [LICENSE.md](LICENSE.md).
