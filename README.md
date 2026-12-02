@@ -2,6 +2,8 @@
 
 An extension for [RPG Engine](https://github.com/stefanocaronia/rpg-engine): the weather where the party is changes each dawn by a roll of a climate score from 1, an extreme, to 6, the mildest, read on the table of the season, of hot deserts or of polar cold, with fog on cold mornings and afternoons that may turn on variable days, and rolled afresh when the party comes into a desert or the polar cold, or out of it. The master tells it as the sky; the engine keeps it. On the dashboard the sky and the temperature stand in the top, and today's weather is a card in the Scene; the player moves them in Settings.
 
+The rules, to play them on paper too: [in English](rules/en.md), [in Italian](rules/it.md).
+
 This package works only inside [RPG Engine](https://github.com/stefanocaronia/rpg-engine): it is an extension the engine installs into a campaign, not a library of its own.
 
 ## Install
