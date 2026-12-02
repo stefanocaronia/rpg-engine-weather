@@ -2,7 +2,7 @@
 title: the weather by the climate score, by Stefano Caronia
 about: the sky changes each dawn by a roll, with the seasons, hot deserts, polar cold and fog
 language: en
-attribution: Weather by the climate score, by Stefano Caronia.
+attribution: Weather by the climate score, by Stefano Caronia, CC BY 4.0.
 # The skies, drawn on 24 by 24 as the dashboard strokes its icons.
 icons:
   clear: "M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8Z M12 2.5v2 M12 19.5v2 M5.3 5.3l1.4 1.4 M17.3 17.3l1.4 1.4 M2.5 12h2 M19.5 12h2 M5.3 18.7l1.4-1.4 M17.3 6.7l1.4-1.4"

@@ -1,6 +1,6 @@
 {
   "name": "@rpgengine/weather",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Weather by the climate score for RPG Engine: each dawn the sky changes by a roll, with seasons, deserts, polar cold and fog.",
   "type": "module",
   "main": "dist/index.js",
@@ -26,7 +26,7 @@
     "solo-rpg"
   ],
   "author": "Stefano Caronia",
-  "license": "MIT",
+  "license": "(MIT AND CC-BY-4.0)",
   "homepage": "https://github.com/stefanocaronia/rpg-engine-weather#readme",
   "repository": {
     "type": "git",
