@@ -239,9 +239,9 @@ describe("the weather in a campaign", () => {
         expect((await testing.widgets())[1].shows?.parts).toHaveLength(1);
         expect((await testing.widgets())[1].shows?.data).toMatchObject({ fog: null, changes: false });
 
-        // At dusk the night's picture, covered under a cloudy winter sky; a winter's night falls at 17:00.
+        // At dusk the night of the same sky, cloudy with no snow, as none falls; a winter's night falls at 17:00.
         await ok("advance", "--by", "3h");
-        expect((await testing.widgets())[1].shows?.data).toMatchObject({ night: true, picture: "winter-snow-night.webp" });
+        expect((await testing.widgets())[1].shows?.data).toMatchObject({ night: true, picture: "winter-cloudy-night.webp" });
         // A clear night shows the clear night's picture, and the moon for the icon.
         await ok("weather-set", "6", "--why", "a clear night");
         const [moon, night] = await testing.widgets();

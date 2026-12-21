@@ -46,8 +46,7 @@ const afternoon = 14 * 60;
 const dayMinutes = 24 * 60;
 // When night falls in each season; it ends at dawn.
 const dusk: Record<Season, number> = { winter: 17 * 60, spring: 20 * 60, summer: 21 * 60, autumn: 18 * 60 + 30 };
-// The night's picture of each landscape when the sky is covered; a clear night has its own.
-const coveredNight: Record<Season | Exclude<Zone, "temperate">, SkyIcon> = { winter: "snow", spring: "rain", summer: "storm", autumn: "rain", torrid: "wind", polar: "snow" };
+// The skies a night shows as its clear one; every other sky has a night of its own, as a night shows no weather but its own.
 const clearSkies: readonly SkyIcon[] = ["clear", "partly", "heat", "cold"];
 // How many skies of many mornings the output names: the last ones.
 const shownSkies = 7;
@@ -353,10 +352,10 @@ function todayOf(game: GameView): { sky: string; range: WidgetValue; notes: stri
     return { sky, range: { from: degrees(low), to: degrees(high), unit }, notes, zone, data };
 }
 
-/** The picture of images/ that shows a sky in a landscape, a season's or a zone's: by day its own, by night the clear one or the covered one. */
+/** The picture of images/ that shows a sky in a landscape, a season's or a zone's: by day its own, by night the clear one or that sky's own night. */
 export function pictureOf(landscape: Season | Exclude<Zone, "temperate">, icon: SkyIcon, night: boolean): string
 {
-    const shown = !night ? icon : clearSkies.includes(icon) ? "clear" : coveredNight[landscape];
+    const shown = night && clearSkies.includes(icon) ? "clear" : icon;
     return `${landscape}-${shown}-${night ? "night" : "day"}.webp`;
 }
 
