@@ -8,11 +8,11 @@ This package works only inside [RPG Engine](https://github.com/stefanocaronia/rp
 
 ## Install
 
-From a campaign, with RPG Engine 0.6.0 or later: `rpg package install weather`, or ask the master to install it. The story needs to start on a day of the world (`config calendar-start "14 April"`), for the season. It works with any game system.
+From a campaign, with RPG Engine 0.56.0 or later: `rpg package install weather`, or ask the master to install it. The story needs to start on a day of the world (`config calendar-start "14 April"`), for the season. It works with any game system.
 
 ## On the dashboard
 
-Its code in the dashboard's page, `src/page.tsx` built to `dist/page.js`, draws the sky of the chip in the top and the band of the sky in the Scene's card, from the data its widgets give: the sky and its icon, its score, the season and the zone, the day's lowest and highest, the morning's fog, and whether the afternoon may change it. The chip's sky is the icon of its kind, the fog under it; the band is the day in the season's colours, or the desert's and the ice's: the sun, as many clouds as the day is grey, rain, snow, a storm or the wind, the heat's shimmer and the frost, the fog thinning towards noon, an afternoon that may change past a dashed line, and the day's lowest to highest along its foot. Without words, it turns right to left, and nothing in it moves. It needs RPG Engine 0.6.0 or later, the extension API 4.
+Its code in the dashboard's page, `src/page.tsx` built to `dist/page.js`, draws the sky of the chip in the top and the picture of the sky in the Scene's card, from the data its widgets give: the sky and its icon, its score, the season and the zone, the day's lowest and highest, the morning's fog, whether the afternoon may change it, whether it is night, and the picture that shows it. The chip's sky is the icon of its kind, a moon on a clear night, the fog under it. The card's picture is a photograph from `images/`: the same hills in each season, a desert and a polar snowfield, by day under each sky and by night clear or covered, the morning's fog a veil over it; the sky's words and the temperature stay the page's, beside it. Nothing in it moves. It needs RPG Engine 0.56.0 or later, the extension API 24.
 
 ## Tell us
 
@@ -40,3 +40,5 @@ Raise `version` in `package.json`, commit, and push a tag `v<version>`: the work
 ## Licence
 
 Weather by the climate score, by Stefano Caronia, CC BY 4.0; its code is under MIT: see [LICENSE.md](LICENSE.md).
+
+The weather images are AI-generated (OpenAI image models, via Codex) and are CC0.

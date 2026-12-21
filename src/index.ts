@@ -4,9 +4,9 @@ import type { Game, GameMoment, GameView, PackageEntry, Widget, WidgetText, Widg
 import { afternoonChange, coldColumn, type Fog, morningChange, reading, type Season, seasons, type SkyIcon, type Zone } from "./climate.ts";
 
 /**
- * The sky as the page code draws it (D-510), the chip's icon and the band of the Scene's card: its words in English and the icon of extension.yaml that
+ * The sky as the page code draws it (D-510), the chip's icon and the picture of the Scene's card: its words in English and the icon of extension.yaml that
  * draws it, its score from 1, an extreme, to 6, the mildest; the season and the zone; the day's lowest and highest, in the campaign's units; the morning's
- * fog until noon, and whether the afternoon may change it, until 14:00.
+ * fog until noon, and whether the afternoon may change it, until 14:00; whether it is night, and the picture of images/ that shows it.
  */
 export interface Sky
 {
@@ -20,6 +20,8 @@ export interface Sky
     unit: "°C" | "°F";
     fog: Fog | null;
     changes: boolean;
+    night: boolean;
+    picture: string;
 }
 
 /**
@@ -42,6 +44,11 @@ const dawn = 6 * 60;
 const noon = 12 * 60;
 const afternoon = 14 * 60;
 const dayMinutes = 24 * 60;
+// When night falls in each season; it ends at dawn.
+const dusk: Record<Season, number> = { winter: 17 * 60, spring: 20 * 60, summer: 21 * 60, autumn: 18 * 60 + 30 };
+// The night's picture of each landscape when the sky is covered; a clear night has its own.
+const coveredNight: Record<Season | Exclude<Zone, "temperate">, SkyIcon> = { winter: "snow", spring: "rain", summer: "storm", autumn: "rain", torrid: "wind", polar: "snow" };
+const clearSkies: readonly SkyIcon[] = ["clear", "partly", "heat", "cold"];
 // How many skies of many mornings the output names: the last ones.
 const shownSkies = 7;
 
@@ -110,7 +117,7 @@ const weather: PackageEntry = ({ z }) => ({
                 ? undefined
                 : {
                     data: today.data,
-                    icon: today.data.icon,
+                    icon: shownIcon(today.data),
                     chip: { text: "{range}", values: { range: today.range } },
                     says: { text: "{sky}, {range}", values: { sky: today.sky, range: today.range } },
                     // Its lead's figure, the sky its page code draws, takes the icon's place in the chip (D-510).
@@ -126,7 +133,7 @@ const weather: PackageEntry = ({ z }) => ({
             }
 
             const facts: WidgetText[] = [...today.notes, ...(today.zone === "torrid" ? ["Hot desert"] : today.zone === "polar" ? ["Polar cold"] : [])];
-            return { data: today.data, icon: today.data.icon, parts: [leadOf(today, "today"), ...(facts.length === 0 ? [] : [{ facts }])] } satisfies Widget;
+            return { data: today.data, icon: shownIcon(today.data), parts: [leadOf(today, "today"), ...(facts.length === 0 ? [] : [{ facts }])] } satisfies Widget;
         },
     },
     timePassed: ({ from, to }, game) => {
@@ -327,14 +334,42 @@ function todayOf(game: GameView): { sky: string; range: WidgetValue; notes: stri
         ...(morning.changes ? ["It may change in the afternoon"] : []),
     ];
     // What the page code draws of the sky (D-510): never more than the player's character sees.
-    const data: Sky = { sky, icon, score: state.score, season, zone, low: degrees(low), high: degrees(high), unit, fog: morning.fog ?? null, changes: morning.changes };
+    const minute = now.minute ?? noon;
+    const night = minute < dawn || minute >= dusk[season];
+    const data: Sky = {
+        sky,
+        icon,
+        score: state.score,
+        season,
+        zone,
+        low: degrees(low),
+        high: degrees(high),
+        unit,
+        fog: morning.fog ?? null,
+        changes: morning.changes,
+        night,
+        picture: pictureOf(zone === "temperate" ? season : zone, icon, night),
+    };
     return { sky, range: { from: degrees(low), to: degrees(high), unit }, notes, zone, data };
+}
+
+/** The picture of images/ that shows a sky in a landscape, a season's or a zone's: by day its own, by night the clear one or the covered one. */
+export function pictureOf(landscape: Season | Exclude<Zone, "temperate">, icon: SkyIcon, night: boolean): string
+{
+    const shown = !night ? icon : clearSkies.includes(icon) ? "clear" : coveredNight[landscape];
+    return `${landscape}-${shown}-${night ? "night" : "day"}.webp`;
+}
+
+/** The icon of extension.yaml a sky shows: its kind's, or the moon on a night with the sky clear. */
+function shownIcon(sky: Sky): string
+{
+    return sky.night && clearSkies.includes(sky.icon) ? "night" : sky.icon;
 }
 
 /** The lead of a widget: the sky in words, its icon and the day's range, drawn by the figure named. */
 function leadOf(today: { sky: string; range: WidgetValue; data: Sky; }, figure: string): { lead: string; icon: string; value: WidgetValue; figure: string; }
 {
-    return { lead: `${today.sky.charAt(0).toUpperCase()}${today.sky.slice(1)}`, icon: today.data.icon, value: today.range, figure };
+    return { lead: `${today.sky.charAt(0).toUpperCase()}${today.sky.slice(1)}`, icon: shownIcon(today.data), value: today.range, figure };
 }
 
 /** What is left of a day's morning at a moment: its fog until noon, and whether the afternoon may change it, until 14:00; nothing on another day. */

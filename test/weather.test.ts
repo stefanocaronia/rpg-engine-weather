@@ -1,11 +1,12 @@
 // The weather extension (D-257, D-427, D-436): the rules of the climate score, and the extension in a campaign, through the engine's commands, with dice given.
 import fc from "fast-check";
-import { readFileSync, rmSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { type TestCampaign, testCampaign } from "rpg-engine/testing";
 import { afterEach, describe, expect, it } from "vitest";
-import { afternoonChange, coldColumn, morningChange, reading } from "../src/climate.ts";
+import { afternoonChange, coldColumn, morningChange, reading, seasons } from "../src/climate.ts";
+import { pictureOf } from "../src/index.ts";
 
 // The version the page code is served by, as package.json gives it.
 const version = (JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string; }).version;
@@ -76,6 +77,12 @@ describe("the climate score", () => {
         expect(reading(2, "summer", "polar")).toEqual({ sky: "heavy snow", icon: "snow", low: -30, high: -25 });
         expect([coldColumn("winter", "temperate"), coldColumn("autumn", "temperate"), coldColumn("spring", "temperate"), coldColumn("winter", "torrid"), coldColumn("summer", "polar")])
             .toEqual([true, true, false, false, true]);
+    });
+
+    it("has a picture in images/ for every sky of every landscape, by day and by night, and none it never shows", () => {
+        const landscapes = [...seasons.map((season) => ({ season, zone: "temperate" as const })), { season: "summer" as const, zone: "torrid" as const }, { season: "winter" as const, zone: "polar" as const }];
+        const pictures = landscapes.flatMap(({ season, zone }) => [1, 2, 3, 4, 5, 6].flatMap((score) => [false, true].map((night) => pictureOf(zone === "temperate" ? season : zone, reading(score, season, zone).icon, night))));
+        expect([...new Set(pictures)].sort()).toEqual(readdirSync(fileURLToPath(new URL("../images", import.meta.url))).sort());
     });
 });
 
@@ -204,7 +211,7 @@ describe("the weather in a campaign", () => {
         const [now, today] = await testing.widgets();
         const range = { from: 0, to: 5, unit: "°C" };
         // The sky its page code draws, the same in the chip and in the card (D-510).
-        const sky = { sky: "cloudy and cold", icon: "cloudy", score: 4, season: "winter", zone: "temperate", low: 0, high: 5, unit: "°C", fog: "light", changes: true };
+        const sky = { sky: "cloudy and cold", icon: "cloudy", score: 4, season: "winter", zone: "temperate", low: 0, high: 5, unit: "°C", fog: "light", changes: true, night: false, picture: "winter-cloudy-day.webp" };
         expect(now.shows).toEqual({
             data: sky,
             icon: expect.any(String),
@@ -216,7 +223,7 @@ describe("the weather in a campaign", () => {
         expect(today.shows?.data).toEqual(sky);
         // After the version, the engine may write a print of the page's files, which is its own to change.
         expect(now.module?.replace(/~[\w-]+\//, "/")).toBe(`/pkg/%40rpgengine%2Fweather/${version}/page.js`);
-        expect(now).toMatchObject({ figures: { sky: { width: 24, height: 24, mirror: true }, today: { width: 360, height: 72, mirror: true } } });
+        expect(now).toMatchObject({ figures: { sky: { width: 24, height: 24, mirror: true }, today: { width: 360, height: 180, mirror: true } } });
 
         await ok("config", "language", "it");
         await ok("config", "units", "imperial");
@@ -231,6 +238,15 @@ describe("the weather in a campaign", () => {
         await ok("advance", "--by", "8h");
         expect((await testing.widgets())[1].shows?.parts).toHaveLength(1);
         expect((await testing.widgets())[1].shows?.data).toMatchObject({ fog: null, changes: false });
+
+        // At dusk the night's picture, covered under a cloudy winter sky; a winter's night falls at 17:00.
+        await ok("advance", "--by", "3h");
+        expect((await testing.widgets())[1].shows?.data).toMatchObject({ night: true, picture: "winter-snow-night.webp" });
+        // A clear night shows the clear night's picture, and the moon for the icon.
+        await ok("weather-set", "6", "--why", "a clear night");
+        const [moon, night] = await testing.widgets();
+        expect(night.shows?.data).toMatchObject({ icon: "clear", picture: "winter-clear-night.webp" });
+        expect(moon.shows?.icon).toBe("M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z");
     });
 
     it("is set by the master when the story changes it, until the next dawn", async () => {
