@@ -70,13 +70,25 @@ describe("the climate score", () => {
 
     it("reads a score on the season's table, or on the zone's in its place; deserts take the warm column, the polar cold the cold one", () => {
         expect(reading(4, "spring", "temperate")).toEqual({ sky: "partly cloudy", icon: "partly", low: 15, high: 20 });
-        expect(reading(1, "winter", "temperate")).toEqual({ sky: "a snowstorm", icon: "snow", low: -15, high: -5 });
+        expect(reading(1, "winter", "temperate")).toEqual({ sky: "a snowstorm", icon: "snow", low: -15, high: -5, fall: "heavy", windy: true });
         expect(reading(6, "summer", "temperate")).toEqual({ sky: "clear with a breeze", icon: "clear", low: 25, high: 30 });
         expect(reading(5, "autumn", "temperate")).toEqual({ sky: "sunny and cool", icon: "clear", low: 15, high: 20 });
         expect(reading(4, "winter", "torrid")).toEqual({ sky: "blazing sun", icon: "heat", low: 30, high: 35 });
-        expect(reading(2, "summer", "polar")).toEqual({ sky: "heavy snow", icon: "snow", low: -30, high: -25 });
+        expect(reading(2, "summer", "polar")).toEqual({ sky: "heavy snow", icon: "snow", low: -30, high: -25, fall: "heavy" });
         expect([coldColumn("winter", "temperate"), coldColumn("autumn", "temperate"), coldColumn("spring", "temperate"), coldColumn("winter", "torrid"), coldColumn("summer", "polar")])
             .toEqual([true, true, false, false, true]);
+    });
+
+    it("says how hard each sky's rain or snow falls, in three degrees, and where the wind blows, for the page to draw them", () => {
+        const spring = [6, 5, 4, 3, 2, 1].map((score) => reading(score, "spring", "temperate"));
+        expect(spring.map(({ fall, windy }) => [fall, windy])).toEqual([[undefined, undefined], [undefined, undefined], [undefined, undefined], ["light", undefined], ["steady", undefined], ["heavy", true]]);
+        expect([3, 2, 1].map((score) => reading(score, "winter", "polar").fall)).toEqual(["light", "heavy", "heavy"]);
+        // Wind alone, with no rain: the autumn's gale and the desert's sandstorm.
+        expect([reading(1, "autumn", "temperate"), reading(1, "summer", "torrid")].map(({ fall, windy }) => [fall, windy])).toEqual([[undefined, true], [undefined, true]]);
+        // Every sky of rain or snow says how hard, and no other does.
+        const landscapes = [...seasons.map((season) => ({ season, zone: "temperate" as const })), { season: "summer" as const, zone: "torrid" as const }, { season: "winter" as const, zone: "polar" as const }];
+        const skies = landscapes.flatMap(({ season, zone }) => [1, 2, 3, 4, 5, 6].map((score) => reading(score, season, zone)));
+        expect(skies.every((sky) => (sky.fall !== undefined) === ["rain", "storm", "snow"].includes(sky.icon))).toBe(true);
     });
 
     it("has a picture in images/ for every sky of every landscape, by day and by night, and none it never shows", () => {
@@ -211,7 +223,22 @@ describe("the weather in a campaign", () => {
         const [now, today] = await testing.widgets();
         const range = { from: 0, to: 5, unit: "°C" };
         // The sky its page code draws, the same in the chip and in the card (D-510).
-        const sky = { sky: "cloudy and cold", icon: "cloudy", score: 4, season: "winter", zone: "temperate", low: 0, high: 5, unit: "°C", fog: "light", changes: true, night: false, picture: "winter-cloudy-day.webp" };
+        const sky = {
+            sky: "cloudy and cold",
+            icon: "cloudy",
+            score: 4,
+            season: "winter",
+            zone: "temperate",
+            low: 0,
+            high: 5,
+            unit: "°C",
+            fog: "light",
+            changes: true,
+            night: false,
+            picture: "winter-cloudy-day.webp",
+            fall: null,
+            windy: false,
+        };
         expect(now.shows).toEqual({
             data: sky,
             icon: expect.any(String),
@@ -219,11 +246,11 @@ describe("the weather in a campaign", () => {
             says: { text: "{sky}, {range}", values: { sky: "cloudy and cold", range } },
             parts: [{ lead: "Cloudy and cold", icon: now.shows?.icon, value: range, figure: "sky" }],
         });
-        expect(today.shows?.parts).toEqual([{ lead: "Cloudy and cold", icon: now.shows?.icon, value: range, figure: "today" }, { facts: ["Light fog this morning", "It may change in the afternoon"] }]);
+        expect(today.shows?.parts).toEqual([{ lead: "Cloudy and cold", icon: now.shows?.icon, value: range, figure: "today", backdrop: true }, { facts: ["Light fog this morning", "It may change in the afternoon"] }]);
         expect(today.shows?.data).toEqual(sky);
         // After the version, the engine may write a print of the page's files, which is its own to change.
         expect(now.module?.replace(/~[\w-]+\//, "/")).toBe(`/pkg/%40rpgengine%2Fweather/${version}/page.js`);
-        expect(now).toMatchObject({ figures: { sky: { width: 24, height: 24, mirror: true }, today: { width: 360, height: 180, mirror: true } } });
+        expect(now).toMatchObject({ figures: { sky: { width: 24, height: 24, mirror: true }, today: { width: 480, height: 240, mirror: true } } });
 
         await ok("config", "language", "it");
         await ok("config", "units", "imperial");

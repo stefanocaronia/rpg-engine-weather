@@ -1,12 +1,13 @@
 // The weather extension's code: each dawn the weather changes by the climate score, at 14:00 again on a variable day, and afresh in another zone, as time passes;
 // weather says it, weather-set changes it when the story does; on the dashboard, the sky in the top and today's weather in the Scene. The rules are in climate.ts.
 import type { Game, GameMoment, GameView, PackageEntry, Widget, WidgetText, WidgetValue } from "rpg-engine";
-import { afternoonChange, coldColumn, type Fog, morningChange, reading, type Season, seasons, type SkyIcon, type Zone } from "./climate.ts";
+import { afternoonChange, coldColumn, type Fall, type Fog, morningChange, reading, type Season, seasons, type SkyIcon, type Zone } from "./climate.ts";
 
 /**
  * The sky as the page code draws it (D-510), the chip's icon and the picture of the Scene's card: its words in English and the icon of extension.yaml that
  * draws it, its score from 1, an extreme, to 6, the mildest; the season and the zone; the day's lowest and highest, in the campaign's units; the morning's
- * fog until noon, and whether the afternoon may change it, until 14:00; whether it is night, and the picture of images/ that shows it.
+ * fog until noon, and whether the afternoon may change it, until 14:00; whether it is night, and the picture of images/ that shows it; how hard its rain or
+ * snow falls, none for a sky without, and whether the wind blows.
  */
 export interface Sky
 {
@@ -22,6 +23,8 @@ export interface Sky
     changes: boolean;
     night: boolean;
     picture: string;
+    fall: Fall | null;
+    windy: boolean;
 }
 
 /**
@@ -132,7 +135,8 @@ const weather: PackageEntry = ({ z }) => ({
             }
 
             const facts: WidgetText[] = [...today.notes, ...(today.zone === "torrid" ? ["Hot desert"] : today.zone === "polar" ? ["Polar cold"] : [])];
-            return { data: today.data, icon: shownIcon(today.data), parts: [leadOf(today, "today"), ...(facts.length === 0 ? [] : [{ facts }])] } satisfies Widget;
+            // The picture of the sky the card's backdrop, its words over it (API 26).
+            return { data: today.data, icon: shownIcon(today.data), parts: [{ ...leadOf(today, "today"), backdrop: true }, ...(facts.length === 0 ? [] : [{ facts }])] } satisfies Widget;
         },
     },
     timePassed: ({ from, to }, game) => {
@@ -325,7 +329,7 @@ function todayOf(game: GameView): { sky: string; range: WidgetValue; notes: stri
     }
 
     const zone = zoneOf(game);
-    const { sky, icon, low, high } = reading(state.score, season, zone);
+    const { sky, icon, low, high, fall, windy } = reading(state.score, season, zone);
     const { degrees, unit } = temperatureIn(game);
     const morning = morningAt(state, now);
     const notes = [
@@ -348,6 +352,8 @@ function todayOf(game: GameView): { sky: string; range: WidgetValue; notes: stri
         changes: morning.changes,
         night,
         picture: pictureOf(zone === "temperate" ? season : zone, icon, night),
+        fall: fall ?? null,
+        windy: windy === true,
     };
     return { sky, range: { from: degrees(low), to: degrees(high), unit }, notes, zone, data };
 }

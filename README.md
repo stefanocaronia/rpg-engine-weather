@@ -8,11 +8,11 @@ This package works only inside [RPG Engine](https://github.com/stefanocaronia/rp
 
 ## Install
 
-From a campaign, with RPG Engine 0.56.0 or later: `rpg package install weather`, or ask the master to install it. The story needs to start on a day of the world (`config calendar-start "14 April"`), for the season. It works with any game system.
+From a campaign, with RPG Engine 0.58.0 or later: `rpg package install weather`, or ask the master to install it. The story needs to start on a day of the world (`config calendar-start "14 April"`), for the season. It works with any game system.
 
 ## On the dashboard
 
-Its code in the dashboard's page, `src/page.tsx` built to `dist/page.js`, draws the sky of the chip in the top and the picture of the sky in the Scene's card, from the data its widgets give: the sky and its icon, its score, the season and the zone, the day's lowest and highest, the morning's fog, whether the afternoon may change it, whether it is night, and the picture that shows it. The chip's sky is the icon of its kind, a moon on a clear night, the fog under it. The card's picture is a photograph from `images/`: the same hills in each season, a desert and a polar snowfield, by day under each sky and by night clear or under that same sky, the morning's fog a veil over it; the sky's words and the temperature stay the page's, beside it. Nothing in it moves. It needs RPG Engine 0.56.0 or later, the extension API 24.
+Its code in the dashboard's page, `src/page.tsx` built to `dist/page.js`, draws the sky of the chip in the top and the picture of the sky behind the Scene's card, from the data its widgets give: the sky and its icon, its score, the season and the zone, the day's lowest and highest, the morning's fog, whether the afternoon may change it, whether it is night, the picture that shows it, how hard its rain or snow falls, light, steady or heavy, and whether the wind blows. The chip's sky is the icon of its kind, a moon on a clear night, the fog under it. The card's picture is a photograph from `images/`: the same hills in each season, a desert and a polar snowfield, by day under each sky and by night clear or under that same sky, the whole card's backdrop. Over it the rain, as thick as the sky says, with drops on the lens; the snow, slanting in a storm's wind; gusts across a windy sky; and the morning's fog, a veil. Nothing in it moves. The sky's words, the temperature and the notes stay the page's, written over the picture. It needs RPG Engine 0.58.0 or later, the extension API 26.
 
 ## Tell us
 

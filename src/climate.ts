@@ -12,13 +12,18 @@ export type Season = (typeof seasons)[number];
 /** The icons of extension.yaml that draw a sky. */
 export type SkyIcon = "clear" | "partly" | "cloudy" | "rain" | "storm" | "snow" | "wind" | "heat" | "cold";
 
-/** What a score reads as: the sky, its icon, and the temperature by day, in °C. */
+/** How hard the rain or the snow of a sky falls, for the page to draw it: a few drops or flakes, a steady fall, or a downpour or a blizzard. */
+export type Fall = "light" | "steady" | "heavy";
+
+/** What a score reads as: the sky, its icon, and the temperature by day, in °C; how hard its rain or snow falls, and whether the wind blows, when they do. */
 export interface Reading
 {
     sky: string;
     icon: SkyIcon;
     low: number;
     high: number;
+    fall?: Fall;
+    windy?: true;
 }
 
 /** The fog of a cold morning. */
@@ -32,39 +37,39 @@ export interface Change
     fog?: Fog;
 }
 
-// From 6, the mildest, to 1, an extreme: the sky, the lowest and highest °C, its icon.
-const readings: Record<Season | Exclude<Zone, "temperate">, [string, number, number, SkyIcon][]> = {
+// From 6, the mildest, to 1, an extreme: the sky, the lowest and highest °C, its icon; how hard its rain or snow falls, and the wind, where they come.
+const readings: Record<Season | Exclude<Zone, "temperate">, [string, number, number, SkyIcon, Fall?, "windy"?][]> = {
     winter: [
         ["clear and cool", 10, 15, "clear"],
         ["sunny and cold", 5, 10, "clear"],
         ["cloudy and cold", 0, 5, "cloudy"],
-        ["fine, cold rain", -2, 4, "rain"],
-        ["light or heavy snow", -5, 0, "snow"],
-        ["a snowstorm", -15, -5, "snow"],
+        ["fine, cold rain", -2, 4, "rain", "light"],
+        ["light or heavy snow", -5, 0, "snow", "steady"],
+        ["a snowstorm", -15, -5, "snow", "heavy", "windy"],
     ],
     spring: [
         ["clear and warm", 20, 25, "clear"],
         ["sunny and mild", 15, 20, "clear"],
         ["partly cloudy", 15, 20, "partly"],
-        ["cloudy with showers", 10, 15, "rain"],
-        ["rain", 10, 15, "rain"],
-        ["heavy rain and wind", 5, 10, "rain"],
+        ["cloudy with showers", 10, 15, "rain", "light"],
+        ["rain", 10, 15, "rain", "steady"],
+        ["heavy rain and wind", 5, 10, "rain", "heavy", "windy"],
     ],
     summer: [
         ["clear with a breeze", 25, 30, "clear"],
         ["clear and hot", 30, 35, "clear"],
         ["sunny and hot", 25, 30, "clear"],
         ["partly cloudy", 25, 30, "partly"],
-        ["a summer thunderstorm, or hail", 20, 25, "storm"],
+        ["a summer thunderstorm, or hail", 20, 25, "storm", "heavy"],
         ["a heat wave", 35, 42, "heat"],
     ],
     autumn: [
         ["clear and mild", 20, 25, "clear"],
         ["sunny and cool", 15, 20, "clear"],
         ["partly cloudy", 10, 15, "partly"],
-        ["scattered rain", 10, 15, "rain"],
-        ["rain", 10, 15, "rain"],
-        ["strong wind", 5, 10, "wind"],
+        ["scattered rain", 10, 15, "rain", "light"],
+        ["rain", 10, 15, "rain", "steady"],
+        ["strong wind", 5, 10, "wind", undefined, "windy"],
     ],
     torrid: [
         ["partly cloudy and bearable", 20, 25, "partly"],
@@ -72,23 +77,23 @@ const readings: Record<Season | Exclude<Zone, "temperate">, [string, number, num
         ["blazing sun", 30, 35, "heat"],
         ["sultry heat", 35, 40, "heat"],
         ["oppressive heat", 40, 45, "heat"],
-        ["a sandstorm, or scorching heat", 45, 50, "wind"],
+        ["a sandstorm, or scorching heat", 45, 50, "wind", undefined, "windy"],
     ],
     polar: [
         ["clear and freezing", -10, -5, "clear"],
         ["extreme cold", -15, -10, "cold"],
         ["cloudy and frigid", -20, -15, "cold"],
-        ["light snow", -25, -20, "snow"],
-        ["heavy snow", -30, -25, "snow"],
-        ["a snowstorm", -35, -30, "snow"],
+        ["light snow", -25, -20, "snow", "light"],
+        ["heavy snow", -30, -25, "snow", "heavy"],
+        ["a snowstorm", -35, -30, "snow", "heavy", "windy"],
     ],
 };
 
 /** What a score reads as in a season, or in a zone that takes the season's place. */
 export function reading(score: number, season: Season, zone: Zone): Reading
 {
-    const [sky, low, high, icon] = readings[zone === "temperate" ? season : zone][6 - score];
-    return { sky, icon, low, high };
+    const [sky, low, high, icon, fall, windy] = readings[zone === "temperate" ? season : zone][6 - score];
+    return { sky, icon, low, high, ...(fall === undefined ? {} : { fall }), ...(windy === undefined ? {} : { windy: true }) };
 }
 
 /** Whether the cold column of the morning roll holds, with its fog: winter and autumn, and the polar zones; spring, summer and the hot deserts take the warm one. */
