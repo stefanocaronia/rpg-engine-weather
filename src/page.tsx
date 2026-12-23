@@ -5,7 +5,7 @@ import type { CSSProperties, JSX } from "preact";
 import { useState } from "preact/hooks";
 import type { FigureProps, PageModule } from "rpg-engine/page";
 import type { Fall } from "./climate.ts";
-import type { Sky } from "./index.ts";
+import type { Sky } from "./sky.ts";
 
 /** The chip's sky: the icon of its kind, or the moon on a clear night, as extension.yaml draws it and the dashboard gives it in the lead, and the morning's fog under it. */
 function SkyFigure({ data, part }: FigureProps)

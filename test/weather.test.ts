@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 import { type TestCampaign, testCampaign } from "rpg-engine/testing";
 import { afterEach, describe, expect, it } from "vitest";
 import { afternoonChange, coldColumn, morningChange, reading, seasons } from "../src/climate.ts";
-import { type Land, pictureOf } from "../src/index.ts";
+import type { Land } from "../src/place.ts";
+import { pictureOf } from "../src/sky.ts";
 
 // The version the page code is served by, as package.json gives it.
 const version = (JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string; }).version;
