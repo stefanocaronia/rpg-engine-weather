@@ -1,5 +1,5 @@
 // The weather extension (D-257, D-427, D-436): the rules of the climate score, and the extension in a campaign, through the engine's commands, with dice given.
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -28,7 +28,7 @@ function faces(...values: number[]): () => number
 }
 
 describe("the climate score", () => {
-    it("moves by the morning's roll, the warm column and the cold one apart, never past 1 or 6", () => {
+    it("moves by the morning's roll, the warm column and the cold one apart, never past 1 or 6", async () => {
         const cases: [number, boolean, number[], ReturnType<typeof morningChange>][] = [
             // 1: worse, with fog on cold days.
             [4, false, [1], { score: 3, variable: false }],
@@ -55,7 +55,7 @@ describe("the climate score", () => {
             expect(morningChange(score, cold, faces(...rolled)), `${score} ${cold ? "cold" : "warm"} ${rolled.join(",")}`).toEqual(expected);
         }
 
-        fc.assert(fc.property(fc.integer({ min: 1, max: 6 }), fc.boolean(), fc.array(fc.integer({ min: 1, max: 6 }), { minLength: 2, maxLength: 2 }), (score, cold, rolled) => {
+        await fc.assert(fc.property(fc.integer({ min: 1, max: 6 }), fc.boolean(), fc.array(fc.integer({ min: 1, max: 6 }), { minLength: 2, maxLength: 2 }), (score, cold, rolled) => {
             const { score: after } = morningChange(score, cold, faces(...rolled));
             expect(after).toBeGreaterThanOrEqual(1);
             expect(after).toBeLessThanOrEqual(6);
