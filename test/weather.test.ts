@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { type TestCampaign, testCampaign } from "rpg-engine/testing";
 import { afterEach, describe, expect, it } from "vitest";
 import { afternoonChange, coldColumn, morningChange, reading, seasons } from "../src/climate.ts";
-import { pictureOf } from "../src/index.ts";
+import { type Land, pictureOf } from "../src/index.ts";
 
 // The version the page code is served by, as package.json gives it.
 const version = (JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string; }).version;
@@ -93,8 +93,11 @@ describe("the climate score", () => {
 
     it("has a picture in images/ for every sky of every landscape, by day and by night, and none it never shows", () => {
         const landscapes = [...seasons.map((season) => ({ season, zone: "temperate" as const })), { season: "summer" as const, zone: "torrid" as const }, { season: "winter" as const, zone: "polar" as const }];
-        const pictures = landscapes.flatMap(({ season, zone }) => [1, 2, 3, 4, 5, 6].flatMap((score) => [false, true].map((night) => pictureOf(zone === "temperate" ? season : zone, reading(score, season, zone).icon, night))));
-        expect([...new Set(pictures)].sort()).toEqual(readdirSync(fileURLToPath(new URL("../images", import.meta.url))).sort());
+        const pictures = landscapes.flatMap(({ season, zone }) => [1, 2, 3, 4, 5, 6].flatMap((score) => [false, true].map((night) => pictureOf(season, zone, reading(score, season, zone).icon, night))));
+        const lands = (["forest", "mountains", "coast"] satisfies Land[]).flatMap((land) =>
+            seasons.flatMap((season) => [1, 2, 3, 4, 5, 6].flatMap((score) => [false, true].map((night) => pictureOf(season, "temperate", reading(score, season, "temperate").icon, night, land))))
+        );
+        expect([...new Set([...pictures, ...lands])].sort()).toEqual(readdirSync(fileURLToPath(new URL("../images", import.meta.url))).sort());
     });
 });
 
@@ -274,6 +277,24 @@ describe("the weather in a campaign", () => {
         const [moon, night] = await testing.widgets();
         expect(night.shows?.data).toMatchObject({ icon: "clear", picture: "winter-clear-night.webp" });
         expect(moon.shows?.icon).toBe("M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z");
+    });
+
+    it("shows the land the party is in by the biome of its place, and the hills in one it does not know", async () => {
+        await campaign("5e", "14 January", 4, 4);
+        await ok("write", "Kira", "--type", "character", "--set", "role=pc");
+        await ok("write", "Il lido", "--type", "place", "--add", "contains=[[Kira]]", "--add", "environment=biome: water");
+        await ok("advance", "--to", "day 1, 12:00");
+        const picture = async (): Promise<unknown> => ((await testing.widgets())[1].shows?.data as { picture: string; }).picture;
+        expect(await picture()).toBe("coast-winter-overcast-day.webp");
+
+        for (const [biome, land] of [["forest", "forest-winter-overcast-day.webp"], ["mountains", "mountains-winter-overcast-day.webp"], ["moor", "winter-cloudy-day.webp"]]) {
+            await ok("write", "Il lido", "--set", `environment=biome: ${biome}`);
+            expect(await picture()).toBe(land);
+        }
+
+        await ok("write", "Il lido", "--set", "environment=biome: forest");
+        await ok("weather-set", "1", "--why", "snow in the wood");
+        expect(await picture()).toMatch(/^forest-winter-(snow|overcast)-day\.webp$/);
     });
 
     it("is set by the master when the story changes it, until the next dawn", async () => {

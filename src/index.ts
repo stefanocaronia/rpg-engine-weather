@@ -33,6 +33,9 @@ export interface Sky
  */
 type WeatherState = Weather | { off: true; };
 
+/** The lands with photographs of their own beside the temperate hills, which any other biome shows. */
+export type Land = "forest" | "mountains" | "coast";
+
 type Weather = { score: number; day: number; variable?: boolean; fog?: Fog; zone?: Zone; rolled?: number; until?: string; };
 
 /** A moment the weather changes at: a dawn or the afternoon of a day. */
@@ -351,18 +354,27 @@ function todayOf(game: GameView): { sky: string; range: WidgetValue; notes: stri
         fog: morning.fog ?? null,
         changes: morning.changes,
         night,
-        picture: pictureOf(zone === "temperate" ? season : zone, icon, night),
+        picture: pictureOf(season, zone, icon, night, landOf(game)),
         fall: fall ?? null,
         windy: windy === true,
     };
     return { sky, range: { from: degrees(low), to: degrees(high), unit }, notes, zone, data };
 }
 
-/** The picture of images/ that shows a sky in a landscape, a season's or a zone's: by day its own, by night the clear one or that sky's own night. */
-export function pictureOf(landscape: Season | Exclude<Zone, "temperate">, icon: SkyIcon, night: boolean): string
+/**
+ * The picture of images/ that shows a sky: the hills' in its season, or its zone's, by day its own, by night the clear one or that sky's own night; a land's own
+ * has the clear sky and the overcast of each season, and the snow, the rain and the wind drawn over it by the page.
+ */
+export function pictureOf(season: Season, zone: Zone, icon: SkyIcon, night: boolean, land?: Land): string
 {
+    const time = night ? "night" : "day";
+
+    if (zone === "temperate" && land !== undefined) {
+        return `${land}-${season}-${icon === "snow" ? "snow" : clearSkies.includes(icon) ? "clear" : "overcast"}-${time}.webp`;
+    }
+
     const shown = night && clearSkies.includes(icon) ? "clear" : icon;
-    return `${landscape}-${shown}-${night ? "night" : "day"}.webp`;
+    return `${zone === "temperate" ? season : zone}-${shown}-${time}.webp`;
 }
 
 /** The icon of extension.yaml a sky shows: its kind's, or the moon on a night with the sky clear. */
@@ -467,9 +479,22 @@ function zoneName(zone: Zone): string
 /** The zone where the party is: the climate its places say, or a desert's or snow's biome; elsewhere the seasons hold. */
 function zoneOf(game: GameView): Zone
 {
-    const environment = Object.fromEntries(Object.entries(game.party()?.environment ?? {}).map(([name, value]) => [name.toLowerCase(), value.toLowerCase()]));
+    const environment = environmentOf(game);
     const said = environment.climate ?? environment.biome ?? "";
     return /desert|torrid|hot/.test(said) ? "torrid" : /polar|snow|arctic|glacier|high mountain/.test(said) ? "polar" : "temperate";
+}
+
+/** The land around the party that has photographs of its own, from the biome of its place; undefined for any other, which shows the hills. */
+function landOf(game: GameView): Land | undefined
+{
+    const { biome = "" } = environmentOf(game);
+    return /forest|wood|jungle/.test(biome) ? "forest" : /mountain/.test(biome) ? "mountains" : /coast|shore|beach|sea|water/.test(biome) ? "coast" : undefined;
+}
+
+/** The environment of the party's place, its own and what it inherits, in lowercase. */
+function environmentOf(game: GameView): Record<string, string | undefined>
+{
+    return Object.fromEntries(Object.entries(game.party()?.environment ?? {}).map(([name, value]) => [name.toLowerCase(), value.toLowerCase()]));
 }
 
 /** The season of a day; text that says why there is none, when the calendar's seasons are not the weather's; undefined while the story counts only days. */
