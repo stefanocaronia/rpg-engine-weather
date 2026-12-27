@@ -51,7 +51,7 @@
     "format": "eslint --fix . && dprint fmt"
   },
   "devDependencies": {
-    "@rpgengine/system-5e": "^0.18.3",
+    "@rpgengine/system-5e": "^0.19.2",
     "@stylistic/eslint-plugin": "^6.0.1",
     "@types/node": "^24.19.2",
     "@typescript-eslint/parser": "^8.72.1",
