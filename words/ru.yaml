@@ -47,3 +47,36 @@ words:
   light snow: небольшой снег
   heavy snow: сильный снегопад
   "{sky}, {range}": "{sky}, {range}"
+  clear: ясно
+  mostly clear: преимущественно ясно
+  overcast: пасмурно
+  fog: туман
+  freezing fog: ледяной туман
+  light drizzle: слабая морось
+  drizzle: морось
+  freezing drizzle: ледяная морось
+  light rain: небольшой дождь
+  heavy rain: сильный дождь
+  freezing rain: ледяной дождь
+  snow: снег
+  light showers: небольшой ливень
+  showers: ливень
+  heavy showers: сильный ливень
+  a thunderstorm: гроза
+  a thunderstorm with hail: гроза с градом
+  "{town}, {hour}": "{town}, {hour}"
+  Today {range}: Сегодня {range}
+  Wind {speed}, gusts {gusts}: Ветер {speed}, порывы {gusts}
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}: {sky}, {range}. Данные о погоде: Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: "Данные о погоде: Open-Meteo.com (CC BY 4.0), с изменениями"
+  "Rolled: the real weather needs the game on your own clock": "По броску: для настоящей погоды игра должна идти по вашему времени"
+  "Rolled: no town for the real weather, in Settings": "По броску: в Настройках не указан город для настоящей погоды"
+  "Rolled: no town found by that name": "По броску: город с таким названием не найден"
+  "Rolled: Open-Meteo does not answer": "По броску: Open-Meteo не отвечает"
+  weather-source: Источник погоды
+  where the weather comes from: откуда берётся погода
+  rolled each dawn, by the season: бросок на каждом рассвете, по времени года
+  real town: Настоящий город
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": "настоящая погода в указанном вами городе, от Open-Meteo: сервис видит ваш IP-адрес и этот город, заявляет, что удаляет журналы через 90 дней, и бесплатен только для некоммерческого использования. Нужна игра по вашему времени"
+  weather-town: Город
+  the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0): "город, погода которого показывается; если пусто — настоящий город карты, на которой идёт игра. Поиск мест: Open-Meteo.com, на основе GeoNames (CC BY 4.0)"

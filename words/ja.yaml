@@ -47,3 +47,36 @@ words:
   cloudy and frigid: 曇りで厳しい寒さ
   light snow: 小雪
   heavy snow: 大雪
+  clear: 快晴
+  mostly clear: おおむね晴れ
+  overcast: 本曇り
+  fog: 霧
+  freezing fog: 着氷性の霧
+  light drizzle: 弱い霧雨
+  drizzle: 霧雨
+  freezing drizzle: 着氷性の霧雨
+  light rain: 小雨
+  heavy rain: 大雨
+  freezing rain: 着氷性の雨
+  snow: 雪
+  light showers: 弱いにわか雨
+  showers: にわか雨
+  heavy showers: 激しいにわか雨
+  a thunderstorm: 雷雨
+  a thunderstorm with hail: 雹を伴う雷雨
+  "{town}, {hour}": "{town}、{hour}"
+  Today {range}: 今日は{range}
+  Wind {speed}, gusts {gusts}: 風速{speed}、突風{gusts}
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}：{sky}、{range}。気象データ：Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: 気象データ：Open-Meteo.com（CC BY 4.0）、改変して使用
+  "Rolled: the real weather needs the game on your own clock": ロールで決定：実際の天気を使うには、ゲームを現実の時計に合わせる必要があります
+  "Rolled: no town for the real weather, in Settings": ロールで決定：実際の天気を調べる町が設定で指定されていません
+  "Rolled: no town found by that name": ロールで決定：その名前の町は見つかりませんでした
+  "Rolled: Open-Meteo does not answer": ロールで決定：Open-Meteoから応答がありません
+  weather-source: 天気の決め方
+  where the weather comes from: 天気をどこから取るか
+  rolled each dawn, by the season: 夜明けごとに、季節に応じてロール
+  real town: 実在の町
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": 指定した町の実際の天気を、Open-Meteoから取得します。Open-MeteoにはあなたのIPアドレスとその町が伝わります。同社によるとログは90日後に削除され、無料で使えるのは非商用利用のみです。ゲームを現実の時計に合わせる必要があります
+  weather-town: 町
+  the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0): 天気を表示する町。空欄の場合は、プレイ中のマップの実在の都市になります。場所の検索：Open-Meteo.com（GeoNames（CC BY 4.0）に基づく）

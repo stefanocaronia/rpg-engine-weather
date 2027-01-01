@@ -47,3 +47,36 @@ words:
   cloudy and frigid: 多云酷寒
   light snow: 小雪
   heavy snow: 大雪
+  clear: 晴朗
+  mostly clear: 大致晴朗
+  overcast: 阴天
+  fog: 雾
+  freezing fog: 冻雾
+  light drizzle: 轻微毛毛雨
+  drizzle: 毛毛雨
+  freezing drizzle: 冻毛毛雨
+  light rain: 小雨
+  heavy rain: 大雨
+  freezing rain: 冻雨
+  snow: 雪
+  light showers: 小阵雨
+  showers: 阵雨
+  heavy showers: 强阵雨
+  a thunderstorm: 雷暴
+  a thunderstorm with hail: 雷暴伴冰雹
+  "{town}, {hour}": "{town}，{hour}"
+  Today {range}: 今日 {range}
+  Wind {speed}, gusts {gusts}: 风速 {speed}，阵风 {gusts}
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}：{sky}，{range}。天气数据来自 Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: 天气数据来自 Open-Meteo.com（CC BY 4.0），经改编
+  "Rolled: the real weather needs the game on your own clock": 已掷骰：真实天气需要游戏按你的本地时间进行
+  "Rolled: no town for the real weather, in Settings": 已掷骰：设置中未填写用于真实天气的城镇
+  "Rolled: no town found by that name": 已掷骰：找不到该名称的城镇
+  "Rolled: Open-Meteo does not answer": 已掷骰：Open-Meteo 没有响应
+  weather-source: 天气来源
+  where the weather comes from: 天气从哪里来
+  rolled each dawn, by the season: 每个黎明按季节掷骰
+  real town: 真实城镇
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": 你所填城镇的真实天气，来自 Open-Meteo：它会看到你的 IP 地址和该城镇，声称会在 90 天后删除日志，且仅限非商业用途免费。需要游戏按你的本地时间进行
+  weather-town: 城镇
+  the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0): 显示哪个城镇的天气；留空则使用你游玩地图对应的现实城市。地点搜索由 Open-Meteo.com 提供，基于 GeoNames（CC BY 4.0）

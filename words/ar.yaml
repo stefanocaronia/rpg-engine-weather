@@ -47,3 +47,36 @@ words:
   cloudy and frigid: غائم وشديد البرودة
   light snow: ثلج خفيف
   heavy snow: ثلج كثيف
+  clear: صافٍ
+  mostly clear: صافٍ غالبًا
+  overcast: ملبد بالغيوم
+  fog: ضباب
+  freezing fog: ضباب متجمد
+  light drizzle: رذاذ خفيف
+  drizzle: رذاذ
+  freezing drizzle: رذاذ متجمد
+  light rain: مطر خفيف
+  heavy rain: مطر غزير
+  freezing rain: مطر متجمد
+  snow: ثلج
+  light showers: زخات مطر خفيفة
+  showers: زخات مطر
+  heavy showers: زخات مطر غزيرة
+  a thunderstorm: عاصفة رعدية
+  a thunderstorm with hail: عاصفة رعدية مع برَد
+  "{town}, {hour}": "{town}، {hour}"
+  Today {range}: اليوم {range}
+  Wind {speed}, gusts {gusts}: الرياح {speed}، والهبّات {gusts}
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}: {sky}، {range}. بيانات الطقس من Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: بيانات الطقس من Open-Meteo.com (CC BY 4.0)، بتصرف
+  "Rolled: the real weather needs the game on your own clock": "برمية نرد: الطقس الحقيقي يتطلب أن تسير اللعبة على ساعتك"
+  "Rolled: no town for the real weather, in Settings": "برمية نرد: لا مدينة للطقس الحقيقي في الإعدادات"
+  "Rolled: no town found by that name": "برمية نرد: لا مدينة بهذا الاسم"
+  "Rolled: Open-Meteo does not answer": "برمية نرد: Open-Meteo لا يستجيب"
+  weather-source: مصدر الطقس
+  where the weather comes from: من أين يأتي الطقس
+  rolled each dawn, by the season: برمية مع كل فجر، حسب الفصل
+  real town: مدينة حقيقية
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": "الطقس الحقيقي للمدينة المكتوبة، من Open-Meteo: يطّلع على عنوان IP الخاص بك وعلى تلك المدينة، ويقول إنه يحذف سجلاته بعد 90 يومًا، وهو مجاني للاستخدام غير التجاري فقط. ويتطلب لعبة تسير على ساعتك"
+  weather-town: المدينة
+  the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0): المدينة التي يُعرض طقسها؛ وإن تُركت فارغة فهي المدينة الحقيقية للخريطة التي يجري فيها اللعب. البحث عن الأماكن من Open-Meteo.com، استنادًا إلى GeoNames (CC BY 4.0)

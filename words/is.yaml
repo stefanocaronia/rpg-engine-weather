@@ -47,3 +47,36 @@ words:
   light snow: lítil snjókoma
   heavy snow: mikil snjókoma
   "{sky}, {range}": "{sky}, {range}"
+  clear: heiðskírt
+  mostly clear: léttskýjað
+  overcast: alskýjað
+  fog: þoka
+  freezing fog: frostþoka
+  light drizzle: lítils háttar súld
+  drizzle: súld
+  freezing drizzle: frostsúld
+  light rain: lítil rigning
+  heavy rain: mikil rigning
+  freezing rain: frostrigning
+  snow: snjókoma
+  light showers: litlar skúrir
+  showers: skúrir
+  heavy showers: miklar skúrir
+  a thunderstorm: þrumuveður
+  a thunderstorm with hail: þrumuveður með hagli
+  "{town}, {hour}": "{town}, {hour}"
+  Today {range}: Í dag {range}
+  Wind {speed}, gusts {gusts}: Vindur {speed}, hviður {gusts}
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}: {sky}, {range}. Veðurgögn frá Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: Veðurgögn frá Open-Meteo.com (CC BY 4.0), aðlöguð
+  "Rolled: the real weather needs the game on your own clock": "Kastað: raunverulegt veður krefst þess að leikurinn fylgi þínum eigin tíma"
+  "Rolled: no town for the real weather, in Settings": "Kastað: engan bæ fyrir raunverulegt veður er að finna í Stillingum"
+  "Rolled: no town found by that name": "Kastað: enginn bær fannst með þessu nafni"
+  "Rolled: Open-Meteo does not answer": "Kastað: Open-Meteo svarar ekki"
+  weather-source: Hvaðan veðrið kemur
+  where the weather comes from: úr teningakasti eða frá raunverulegum bæ
+  rolled each dawn, by the season: kastað við hverja dögun, eftir árstíð
+  real town: raunverulegur bær
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": "veðrið eins og það er núna í bænum sem þú nefnir, frá Open-Meteo: þjónustan sér IP-töluna þína og bæinn, segist eyða atvikaskrám sínum eftir 90 daga og er aðeins ókeypis til nota sem eru ekki í viðskiptaskyni. Leikurinn þarf að fylgja þínum eigin tíma"
+  weather-town: Bær
+  the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0): bærinn sem veðrið er sótt fyrir; ef reiturinn er auður er það raunverulega borgin á kortinu sem þú spilar á. Staðaleit frá Open-Meteo.com, byggð á GeoNames (CC BY 4.0)

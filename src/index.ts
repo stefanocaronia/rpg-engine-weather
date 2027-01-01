@@ -1,11 +1,12 @@
 // The weather extension's code: each dawn the weather changes by the climate score, at 14:00 again on a variable day, and afresh in another zone, as time passes;
-// weather says it, weather-set changes it when the story does; on the dashboard, the sky in the top and today's weather in the Scene. The rules are in climate.ts.
+// or it is the real one of a town, as it is now (real/), when the player chooses so; weather says it, weather-set changes it when the story does; on the dashboard, the sky in the top and today's weather in the Scene. The rules are in climate.ts.
 import type { PackageEntry, Widget, WidgetText } from "rpg-engine";
-import { dayMinutes, minuteOf, noon, turnsBetween } from "./moments.ts";
-import { begin, change } from "./passing.ts";
+import { nextDawn, noon } from "./moments.ts";
+import { begin, pass, passReal } from "./passing.ts";
 import { zoneOf } from "./place.ts";
-import { leadOf, shownIcon, todayOf } from "./sky.ts";
-import { endOf, readState, setWeather } from "./state.ts";
+import { realText, wantedTown } from "./real/index.ts";
+import { leadOf, shownIcon, type Today, todayOf } from "./sky.ts";
+import { endOf, readState, setWeather, shownReal } from "./state.ts";
 import { noWeatherText, nowText, offText } from "./words.ts";
 
 const weather: PackageEntry = ({ z }) => ({
@@ -16,7 +17,10 @@ const weather: PackageEntry = ({ z }) => ({
                 + "weather-set takes in this season and place. Advance and travel already tell it as it changes, each dawn: call this when you need it again. Read-only.",
             input: z.object({}),
             readOnly: true,
-            run: (_input, game) => nowText(game, true),
+            run: (_input, game) => {
+                const seen = shownReal(game, readState(game));
+                return seen === undefined ? nowText(game, true) : realText(game, seen);
+            },
         },
         {
             name: "weather-set",
@@ -53,7 +57,14 @@ const weather: PackageEntry = ({ z }) => ({
                     throw new Error("The fog is the morning's, until noon, and it is past noon: tell an evening mist in the story. Nothing changed.");
                 }
 
-                const until = input.until === undefined ? undefined : endOf(input.until, now);
+                // Over the real weather the story's own holds until an hour, the next dawn when none is given: then the town's comes back.
+                const overReal = shownReal(game, state) !== undefined;
+
+                if (overReal && input.score === undefined) {
+                    throw new Error("The weather is a town's real one: give the story's score too, as weather-set 2 --fog heavy. Nothing changed.");
+                }
+
+                const until = input.until === undefined ? overReal ? nextDawn(now) : undefined : endOf(input.until, now);
                 game.state.write(setWeather(state, now.day, input.score, input.fog, zoneOf(game), until));
                 const changes = [
                     ...(input.score === undefined ? [] : [`${input.score}`]),
@@ -75,7 +86,7 @@ const weather: PackageEntry = ({ z }) => ({
                     data: today.data,
                     icon: shownIcon(today.data),
                     chip: { text: "{range}", values: { range: today.range } },
-                    says: { text: "{sky}, {range}", values: { sky: today.sky, range: today.range } },
+                    says: saysOf(today),
                     // Its lead's figure, the sky its page code draws, takes the icon's place in the chip (D-510).
                     parts: [leadOf(today, "sky")],
                 };
@@ -90,26 +101,29 @@ const weather: PackageEntry = ({ z }) => ({
 
             const facts: WidgetText[] = [...today.notes, ...(today.zone === "torrid" ? ["Hot desert"] : today.zone === "polar" ? ["Polar cold"] : [])];
             // The picture of the sky the card's backdrop, its words over it (API 26).
-            return { data: today.data, icon: shownIcon(today.data), parts: [{ ...leadOf(today, "today"), backdrop: true }, ...(facts.length === 0 ? [] : [{ facts }])] } satisfies Widget;
+            const credit = today.town === undefined ? [] : [{ credit: "Weather data by Open-Meteo.com (CC BY 4.0), adapted", href: "https://open-meteo.com/" }];
+            return { data: today.data, icon: shownIcon(today.data), parts: [{ ...leadOf(today, "today"), backdrop: true }, ...(facts.length === 0 ? [] : [{ facts }]), ...credit] } satisfies Widget;
         },
     },
-    timePassed: ({ from, to }, game) => {
+    timePassed: async ({ from, to }, game) => {
+        const wanted = wantedTown(game);
         const state = readState(game);
 
-        // As the game starts, or the extension comes to a game going on: the score of the season, 1d6.
-        if (state === undefined || "off" in state) {
-            return begin(game, to, state !== undefined);
+        if (wanted !== undefined) {
+            return await passReal(game, wanted, state, from, to);
         }
 
-        // Into another zone, or out of it: its own weather, rolled afresh, whatever the dawns on the way rolled.
-        if (state.zone !== undefined && state.zone !== zoneOf(game)) {
-            return begin(game, to, false, state.zone);
-        }
-
-        const turns = turnsBetween(from, to);
-        const ends = state.until !== undefined && (to.day - 1) * dayMinutes + (to.minute ?? 0) >= minuteOf(state.until)!;
-        return turns.length === 0 && !ends ? [] : change(game, state, turns, to);
+        // Back from a town's real weather to the dice's: a day of their own.
+        return state !== undefined && !("off" in state) && (state.real !== undefined || state.lack !== undefined) ? begin(game, to, false) : pass(game, state, from, to);
     },
 });
+
+/** What the chip says of the weather, with whose data they are when it is a town's real one, as their licence asks. */
+function saysOf({ sky, range, town }: Today): WidgetText
+{
+    return town === undefined
+        ? { text: "{sky}, {range}", values: { sky, range } }
+        : { text: "{town}: {sky}, {range}. Weather data by Open-Meteo.com", values: { town, sky, range } };
+}
 
 export default weather;

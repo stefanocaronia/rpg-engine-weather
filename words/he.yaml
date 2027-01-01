@@ -47,3 +47,36 @@ words:
   light snow: שלג קל
   heavy snow: שלג כבד
   "{sky}, {range}": "{sky}, {range}"
+  clear: בהיר
+  mostly clear: בהיר ברובו
+  overcast: מעונן לגמרי
+  fog: ערפל
+  freezing fog: ערפל קפוא
+  light drizzle: טפטוף קל
+  drizzle: טפטוף
+  freezing drizzle: טפטוף קופא
+  light rain: גשם קל
+  heavy rain: גשם כבד
+  freezing rain: גשם קופא
+  snow: שלג
+  light showers: ממטרים קלים
+  showers: ממטרים
+  heavy showers: ממטרים כבדים
+  a thunderstorm: סופת רעמים
+  a thunderstorm with hail: סופת רעמים עם ברד
+  "{town}, {hour}": "{town}, {hour}"
+  Today {range}: היום {range}
+  Wind {speed}, gusts {gusts}: רוח {speed}, משבים {gusts}
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}: {sky}, {range}. נתוני מזג האוויר מאת Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: נתוני מזג האוויר מאת Open-Meteo.com (CC BY 4.0), בעיבוד
+  "Rolled: the real weather needs the game on your own clock": "נקבע בהטלה: מזג האוויר האמיתי דורש משחק לפי השעון שלך"
+  "Rolled: no town for the real weather, in Settings": "נקבע בהטלה: לא הוגדרה בהגדרות עיר למזג האוויר האמיתי"
+  "Rolled: no town found by that name": "נקבע בהטלה: לא נמצאה עיר בשם הזה"
+  "Rolled: Open-Meteo does not answer": "נקבע בהטלה: Open-Meteo לא עונה"
+  weather-source: מקור מזג האוויר
+  where the weather comes from: מהקוביות, או מעיר אמיתית
+  rolled each dawn, by the season: הטלה בכל שחר, לפי עונת השנה
+  real town: עיר אמיתית
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": "מזג האוויר האמיתי בעיר שכתבת, מאת Open-Meteo: השירות רואה את כתובת ה-IP שלך ואת העיר הזו, מצהיר שהוא מוחק את יומני הרישום אחרי 90 יום, וחינמי לשימוש לא מסחרי בלבד. נדרש משחק לפי השעון שלך"
+  weather-town: עיר
+  the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0): העיר שאת מזג האוויר שלה מציגים; אם ריק, העיר האמיתית של המפה שבה משחקים. חיפוש המקומות מאת Open-Meteo.com, מבוסס על GeoNames (CC BY 4.0)

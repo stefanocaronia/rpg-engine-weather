@@ -47,3 +47,36 @@ words:
   light snow: neve fraca
   heavy snow: neve forte
   "{sky}, {range}": "{sky}, {range}"
+  clear: céu limpo
+  mostly clear: céu quase limpo
+  overcast: encoberto
+  fog: neblina
+  freezing fog: neblina congelante
+  light drizzle: garoa fraca
+  drizzle: garoa
+  freezing drizzle: garoa congelante
+  light rain: chuva fraca
+  heavy rain: chuva forte
+  freezing rain: chuva congelante
+  snow: neve
+  light showers: pancadas de chuva fracas
+  showers: pancadas de chuva
+  heavy showers: pancadas de chuva fortes
+  a thunderstorm: tempestade
+  a thunderstorm with hail: tempestade com granizo
+  "{town}, {hour}": "{town}, {hour}"
+  Today {range}: Hoje {range}
+  Wind {speed}, gusts {gusts}: Vento {speed}, rajadas {gusts}
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}: {sky}, {range}. Dados meteorológicos de Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: Dados meteorológicos de Open-Meteo.com (CC BY 4.0), adaptados
+  "Rolled: the real weather needs the game on your own clock": "Rolado nos dados: o clima real exige que o jogo siga o seu horário"
+  "Rolled: no town for the real weather, in Settings": "Rolado nos dados: falta a cidade do clima real, nas Configurações"
+  "Rolled: no town found by that name": "Rolado nos dados: nenhuma cidade encontrada com esse nome"
+  "Rolled: Open-Meteo does not answer": "Rolado nos dados: o Open-Meteo não responde"
+  weather-source: origem do clima
+  where the weather comes from: de onde vem o clima
+  rolled each dawn, by the season: rolado a cada amanhecer, conforme a estação
+  real town: cidade real
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": "o clima real da cidade que você informar, pelo Open-Meteo: ele vê o seu endereço IP e essa cidade, declara apagar os registros após 90 dias e é gratuito apenas para uso não comercial. Exige um jogo que siga o seu horário"
+  weather-town: cidade
+  the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0): a cidade cujo clima é mostrado; se vazio, a cidade real do mapa em que você joga. Busca de locais por Open-Meteo.com, baseada em GeoNames (CC BY 4.0)

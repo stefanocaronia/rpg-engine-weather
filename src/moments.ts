@@ -37,6 +37,12 @@ export function turnsBetween(from: GameMoment, to: GameMoment): Turn[]
     return turns;
 }
 
+/** The next dawn after a moment, as the game writes dates. */
+export function nextDawn(now: GameMoment): string
+{
+    return `day ${(now.minute ?? 0) < dawn ? now.day : now.day + 1}, 06:00`;
+}
+
 /** A game date as the game writes it, day 8, 12:00 or day 8, as minutes from the story's first midnight; undefined for anything else. */
 export function minuteOf(date: string): number | undefined
 {

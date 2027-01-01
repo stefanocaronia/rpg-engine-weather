@@ -47,3 +47,36 @@ words:
   light snow: lett snø
   heavy snow: kraftig snøfall
   "{sky}, {range}": "{sky}, {range}"
+  clear: klart
+  mostly clear: stort sett klart
+  overcast: overskyet
+  fog: tåke
+  freezing fog: rimtåke
+  light drizzle: lett yr
+  drizzle: yr
+  freezing drizzle: underkjølt yr
+  light rain: lett regn
+  heavy rain: kraftig regn
+  freezing rain: underkjølt regn
+  snow: snø
+  light showers: lette byger
+  showers: byger
+  heavy showers: kraftige byger
+  a thunderstorm: tordenvær
+  a thunderstorm with hail: tordenvær med hagl
+  "{town}, {hour}": "{town}, {hour}"
+  Today {range}: I dag {range}
+  Wind {speed}, gusts {gusts}: Vind {speed}, vindkast {gusts}
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}: {sky}, {range}. Værdata fra Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: Værdata fra Open-Meteo.com (CC BY 4.0), bearbeidet
+  "Rolled: the real weather needs the game on your own clock": "Kastet: det virkelige været krever at spillet følger din egen tid"
+  "Rolled: no town for the real weather, in Settings": "Kastet: ingen by valgt for det virkelige været, se Innstillinger"
+  "Rolled: no town found by that name": "Kastet: fant ingen by med det navnet"
+  "Rolled: Open-Meteo does not answer": "Kastet: Open-Meteo svarer ikke"
+  weather-source: Værkilde
+  where the weather comes from: hvor været kommer fra
+  rolled each dawn, by the season: kastes ved hvert daggry, etter årstiden
+  real town: virkelig by
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": "det virkelige været i byen du oppgir, fra Open-Meteo: tjenesten ser IP-adressen din og den byen, opplyser at den sletter loggene etter 90 dager, og er gratis kun til ikke-kommersiell bruk. Krever et spill som følger din egen tid"
+  weather-town: By
+  the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0): byen været hentes fra; tomt felt gir den virkelige byen for kartet du spiller på. Stedssøk fra Open-Meteo.com, basert på GeoNames (CC BY 4.0)

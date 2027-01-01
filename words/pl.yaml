@@ -47,3 +47,36 @@ words:
   light snow: słaby śnieg
   heavy snow: intensywne opady śniegu
   "{sky}, {range}": "{sky}, {range}"
+  clear: pogodnie
+  mostly clear: przeważnie pogodnie
+  overcast: całkowite zachmurzenie
+  fog: mgła
+  freezing fog: marznąca mgła
+  light drizzle: słaba mżawka
+  drizzle: mżawka
+  freezing drizzle: marznąca mżawka
+  light rain: słaby deszcz
+  heavy rain: silny deszcz
+  freezing rain: marznący deszcz
+  snow: śnieg
+  light showers: słabe przelotne opady
+  showers: przelotne opady
+  heavy showers: silne przelotne opady
+  a thunderstorm: burza
+  a thunderstorm with hail: burza z gradem
+  "{town}, {hour}": "{town}, {hour}"
+  Today {range}: Dziś {range}
+  Wind {speed}, gusts {gusts}: Wiatr {speed}, w porywach {gusts}
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}: {sky}, {range}. Dane pogodowe: Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: "Dane pogodowe: Open-Meteo.com (CC BY 4.0), zmodyfikowane"
+  "Rolled: the real weather needs the game on your own clock": "Z rzutu: prawdziwa pogoda wymaga gry w twoim czasie rzeczywistym"
+  "Rolled: no town for the real weather, in Settings": "Z rzutu: w Ustawieniach brak miasta dla prawdziwej pogody"
+  "Rolled: no town found by that name": "Z rzutu: nie znaleziono miasta o tej nazwie"
+  "Rolled: Open-Meteo does not answer": "Z rzutu: Open-Meteo nie odpowiada"
+  weather-source: Źródło pogody
+  where the weather comes from: skąd bierze się pogoda
+  rolled each dawn, by the season: rzut o każdym świcie, zależnie od pory roku
+  real town: prawdziwe miasto
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": "prawdziwa pogoda z wpisanego miasta, z Open-Meteo: usługa widzi twój adres IP i to miasto, deklaruje usuwanie logów po 90 dniach i jest darmowa tylko do użytku niekomercyjnego. Wymaga gry w twoim czasie rzeczywistym"
+  weather-town: Miasto
+  the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0): "miasto, z którego pochodzi pogoda; puste pole oznacza prawdziwe miasto z mapy, na której toczy się gra. Wyszukiwanie miejsc: Open-Meteo.com, na podstawie GeoNames (CC BY 4.0)"

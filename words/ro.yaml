@@ -47,3 +47,36 @@ words:
   light snow: ninsoare slabă
   heavy snow: ninsoare abundentă
   "{sky}, {range}": "{sky}, {range}"
+  clear: senin
+  mostly clear: mai mult senin
+  overcast: acoperit
+  fog: ceață
+  freezing fog: ceață înghețată
+  light drizzle: burniță slabă
+  drizzle: burniță
+  freezing drizzle: burniță înghețată
+  light rain: ploaie slabă
+  heavy rain: ploaie puternică
+  freezing rain: ploaie înghețată
+  snow: ninsoare
+  light showers: averse slabe
+  showers: averse
+  heavy showers: averse puternice
+  a thunderstorm: furtună
+  a thunderstorm with hail: furtună cu grindină
+  "{town}, {hour}": "{town}, {hour}"
+  Today {range}: Azi {range}
+  Wind {speed}, gusts {gusts}: Vânt {speed}, rafale {gusts}
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}: {sky}, {range}. Date meteo de la Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: Date meteo de la Open-Meteo.com (CC BY 4.0), adaptate
+  "Rolled: the real weather needs the game on your own clock": "Vreme din aruncare: pentru vremea reală, jocul trebuie să meargă după ora ta"
+  "Rolled: no town for the real weather, in Settings": "Vreme din aruncare: lipsește orașul pentru vremea reală, în Setări"
+  "Rolled: no town found by that name": "Vreme din aruncare: niciun oraș găsit cu acest nume"
+  "Rolled: Open-Meteo does not answer": "Vreme din aruncare: Open-Meteo nu răspunde"
+  weather-source: Sursa vremii
+  where the weather comes from: din zaruri sau dintr-un oraș real
+  rolled each dawn, by the season: aruncată la fiecare răsărit, după anotimp
+  real town: Oraș real
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": "vremea de acum din orașul pe care îl scrii, de la Open-Meteo: acesta îți vede adresa IP și orașul, declară că își șterge jurnalele după 90 de zile și e gratuit doar pentru uz necomercial. E nevoie de un joc care merge după ora ta"
+  weather-town: Oraș
+  the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0): orașul a cărui vreme se afișează; dacă rămâne gol, orașul real al hărții în care joci. Căutarea locurilor de la Open-Meteo.com, pe baza GeoNames (CC BY 4.0)

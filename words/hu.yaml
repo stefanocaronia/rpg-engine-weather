@@ -47,3 +47,36 @@ words:
   light snow: gyenge havazás
   heavy snow: erős havazás
   "{sky}, {range}": "{sky}, {range}"
+  clear: derült
+  mostly clear: többnyire derült
+  overcast: borult
+  fog: köd
+  freezing fog: zúzmarás köd
+  light drizzle: gyenge szitálás
+  drizzle: szitálás
+  freezing drizzle: ónos szitálás
+  light rain: gyenge eső
+  heavy rain: heves eső
+  freezing rain: ónos eső
+  snow: havazás
+  light showers: gyenge záporok
+  showers: záporok
+  heavy showers: heves záporok
+  a thunderstorm: zivatar
+  a thunderstorm with hail: zivatar jégesővel
+  "{town}, {hour}": "{town}, {hour}"
+  Today {range}: Ma {range}
+  Wind {speed}, gusts {gusts}: "Szél: {speed}, széllökések: {gusts}"
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}: {sky}, {range}. Időjárási adatok: Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: "Időjárási adatok: Open-Meteo.com (CC BY 4.0), átdolgozva"
+  "Rolled: the real weather needs the game on your own clock": "Dobás döntött: a valódi időjáráshoz a játéknak a saját órádat kell követnie"
+  "Rolled: no town for the real weather, in Settings": "Dobás döntött: a Beállításokban nincs város a valódi időjáráshoz"
+  "Rolled: no town found by that name": "Dobás döntött: nincs ilyen nevű város"
+  "Rolled: Open-Meteo does not answer": "Dobás döntött: az Open-Meteo nem válaszol"
+  weather-source: Az időjárás forrása
+  where the weather comes from: dobásból vagy egy valódi városból
+  rolled each dawn, by the season: minden hajnalban dobás dönt, az évszak szerint
+  real town: valódi város
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": "a megadott város valódi időjárása az Open-Meteótól: a szolgáltatás látja az IP-címedet és a várost, állítása szerint 90 nap után törli a naplóit, és csak nem kereskedelmi célra ingyenes. Olyan játék kell hozzá, amely a saját órádat követi"
+  weather-town: Város
+  the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0): "a város, amelynek az időjárását látod; ha üres, annak a térképnek a valódi városa, amelyen játszol. Helyszínkeresés: Open-Meteo.com, a GeoNames (CC BY 4.0) alapján"

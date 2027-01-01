@@ -48,3 +48,38 @@ words:
   cloudy and frigid: nuvoloso e glaciale
   light snow: neve leggera
   heavy snow: neve fitta
+  # The real weather of a town (weather-source: real town): its skies, by what Open-Meteo gives, and what the page says of it.
+  clear: sereno
+  mostly clear: quasi sereno
+  overcast: coperto
+  fog: nebbia
+  freezing fog: nebbia gelata
+  light drizzle: pioviggine leggera
+  drizzle: pioviggine
+  freezing drizzle: pioviggine gelata
+  light rain: pioggia leggera
+  heavy rain: pioggia forte
+  freezing rain: pioggia gelata
+  snow: neve
+  light showers: rovesci leggeri
+  showers: rovesci
+  heavy showers: rovesci forti
+  a thunderstorm: temporale
+  a thunderstorm with hail: temporale con grandine
+  "{town}, {hour}": "{town}, {hour}"
+  Today {range}: Oggi {range}
+  Wind {speed}, gusts {gusts}: Vento {speed}, raffiche {gusts}
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}: {sky}, {range}. Dati meteo di Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: Dati meteo di Open-Meteo.com (CC BY 4.0), adattati
+  "Rolled: the real weather needs the game on your own clock": "Tirato coi dadi: il tempo vero vuole il gioco sul tuo orologio"
+  "Rolled: no town for the real weather, in Settings": "Tirato coi dadi: manca la città del tempo vero, nelle Impostazioni"
+  "Rolled: no town found by that name": "Tirato coi dadi: nessuna città con quel nome"
+  "Rolled: Open-Meteo does not answer": "Tirato coi dadi: Open-Meteo non risponde"
+  # The settings.
+  weather-source: Da dove viene il tempo
+  where the weather comes from: dai dadi, o da una città vera
+  rolled each dawn, by the season: tirato a ogni alba, secondo la stagione
+  real town: Città vera
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": "il tempo che fa adesso nella città che scrivi, da Open-Meteo: vede il tuo indirizzo IP e quella città, dichiara di cancellare i registri dopo 90 giorni, ed è gratis solo per uso non commerciale. Vuole un gioco sul tuo orologio"
+  weather-town: Città
+  "the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0)": "la città di cui mostrare il tempo; vuota, la città reale della mappa in cui giochi. Ricerca dei luoghi di Open-Meteo.com, basata su GeoNames (CC BY 4.0)"

@@ -47,3 +47,36 @@ words:
   light snow: hafif kar
   heavy snow: yoğun kar
   "{sky}, {range}": "{sky}, {range}"
+  clear: açık
+  mostly clear: çoğunlukla açık
+  overcast: kapalı
+  fog: sis
+  freezing fog: dondurucu sis
+  light drizzle: hafif çisenti
+  drizzle: çisenti
+  freezing drizzle: dondurucu çisenti
+  light rain: hafif yağmur
+  heavy rain: şiddetli yağmur
+  freezing rain: dondurucu yağmur
+  snow: kar
+  light showers: hafif sağanak
+  showers: sağanak
+  heavy showers: şiddetli sağanak
+  a thunderstorm: gök gürültülü fırtına
+  a thunderstorm with hail: dolu ile gök gürültülü fırtına
+  "{town}, {hour}": "{town}, {hour}"
+  Today {range}: Bugün {range}
+  Wind {speed}, gusts {gusts}: Rüzgâr {speed}, hamle {gusts}
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}: {sky}, {range}. Hava durumu verileri: Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: "Hava durumu verileri: Open-Meteo.com (CC BY 4.0), uyarlanmıştır"
+  "Rolled: the real weather needs the game on your own clock": "Atışla belirlendi: gerçek hava durumu için oyun senin saatinle işlemeli"
+  "Rolled: no town for the real weather, in Settings": "Atışla belirlendi: Ayarlar'da gerçek hava durumu için şehir yok"
+  "Rolled: no town found by that name": "Atışla belirlendi: bu adda bir şehir bulunamadı"
+  "Rolled: Open-Meteo does not answer": "Atışla belirlendi: Open-Meteo yanıt vermiyor"
+  weather-source: hava durumu kaynağı
+  where the weather comes from: havanın nereden geldiği
+  rolled each dawn, by the season: her şafakta mevsime göre atılır
+  real town: gerçek şehir
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": "adını yazdığın şehrin gerçek hava durumu, Open-Meteo'dan: IP adresini ve o şehri görür, kayıtlarını 90 gün sonra sildiğini belirtir ve yalnızca ticari olmayan kullanım için ücretsizdir. Senin saatinle işleyen bir oyun gerektirir"
+  weather-town: şehir
+  the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0): "hava durumu gösterilecek şehir; boşsa, oynadığın haritanın gerçek şehri. Yer araması: Open-Meteo.com, GeoNames (CC BY 4.0) tabanlı"

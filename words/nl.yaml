@@ -47,3 +47,36 @@ words:
   light snow: lichte sneeuw
   heavy snow: zware sneeuwval
   "{sky}, {range}": "{sky}, {range}"
+  clear: helder
+  mostly clear: overwegend helder
+  overcast: geheel bewolkt
+  fog: mist
+  freezing fog: aanvriezende mist
+  light drizzle: lichte motregen
+  drizzle: motregen
+  freezing drizzle: aanvriezende motregen
+  light rain: lichte regen
+  heavy rain: zware regen
+  freezing rain: ijzel
+  snow: sneeuw
+  light showers: lichte buien
+  showers: buien
+  heavy showers: zware buien
+  a thunderstorm: onweer
+  a thunderstorm with hail: onweer met hagel
+  "{town}, {hour}": "{town}, {hour}"
+  Today {range}: Vandaag {range}
+  Wind {speed}, gusts {gusts}: Wind {speed}, windstoten {gusts}
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}: {sky}, {range}. Weergegevens van Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: Weergegevens van Open-Meteo.com (CC BY 4.0), aangepast
+  "Rolled: the real weather needs the game on your own clock": "Geworpen: voor het echte weer moet het spel je eigen tijd volgen"
+  "Rolled: no town for the real weather, in Settings": "Geworpen: geen stad voor het echte weer, zie Instellingen"
+  "Rolled: no town found by that name": "Geworpen: geen stad met die naam gevonden"
+  "Rolled: Open-Meteo does not answer": "Geworpen: Open-Meteo reageert niet"
+  weather-source: Weerbron
+  where the weather comes from: waar het weer vandaan komt
+  rolled each dawn, by the season: bij elke dageraad geworpen, volgens het seizoen
+  real town: echte stad
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": "het echte weer van de stad die je noemt, van Open-Meteo: dat ziet je IP-adres en die stad, zegt zijn logbestanden na 90 dagen te wissen en is alleen gratis voor niet-commercieel gebruik. Hiervoor moet het spel je eigen tijd volgen"
+  weather-town: Stad
+  the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0): "de stad waarvan je het weer ziet; leeg: de echte stad van de kaart waarop je speelt. Plaatsen zoeken via Open-Meteo.com, op basis van GeoNames (CC BY 4.0)"

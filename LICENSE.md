@@ -13,3 +13,5 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+This package contains no weather or place data from third parties. When real weather is turned on, it fetches weather data by Open-Meteo.com (https://open-meteo.com/) and place data from GeoNames (https://www.geonames.org/), both licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) and adapted here to the extension's own kinds of sky. Use of the Open-Meteo service is subject to its terms: https://open-meteo.com/en/terms

@@ -47,3 +47,36 @@ words:
   light snow: heikkoa lumisadetta
   heavy snow: sakeaa lumisadetta
   "{sky}, {range}": "{sky}, {range}"
+  clear: selkeää
+  mostly clear: enimmäkseen selkeää
+  overcast: täysin pilvistä
+  fog: sumua
+  freezing fog: jäätävää sumua
+  light drizzle: heikkoa tihkusadetta
+  drizzle: tihkusadetta
+  freezing drizzle: jäätävää tihkusadetta
+  light rain: heikkoa sadetta
+  heavy rain: rankkasadetta
+  freezing rain: jäätävää sadetta
+  snow: lumisadetta
+  light showers: heikkoja sadekuuroja
+  showers: sadekuuroja
+  heavy showers: voimakkaita sadekuuroja
+  a thunderstorm: ukkosmyrsky
+  a thunderstorm with hail: ukkosmyrsky ja rakeita
+  "{town}, {hour}": "{town}, {hour}"
+  Today {range}: Tänään {range}
+  Wind {speed}, gusts {gusts}: Tuuli {speed}, puuskissa {gusts}
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}: {sky}, {range}. Säätiedot: Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: "Säätiedot: Open-Meteo.com (CC BY 4.0), muokattu"
+  "Rolled: the real weather needs the game on your own clock": "Heitetty: oikea sää vaatii, että peli kulkee omassa ajassasi"
+  "Rolled: no town for the real weather, in Settings": "Heitetty: oikean sään kaupunki puuttuu Asetuksista"
+  "Rolled: no town found by that name": "Heitetty: sen nimistä kaupunkia ei löytynyt"
+  "Rolled: Open-Meteo does not answer": "Heitetty: Open-Meteo ei vastaa"
+  weather-source: sään lähde
+  where the weather comes from: mistä sää tulee
+  rolled each dawn, by the season: heitetään joka aamunkoitteessa vuodenajan mukaan
+  real town: oikea kaupunki
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": "nimeämäsi kaupungin oikea sää Open-Meteosta: palvelu näkee IP-osoitteesi ja kaupungin, ilmoittaa poistavansa lokinsa 90 päivän kuluttua ja on ilmainen vain ei-kaupalliseen käyttöön. Vaatii pelin, joka kulkee omassa ajassasi"
+  weather-town: kaupunki
+  the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0): "kaupunki, jonka sää näytetään; jos tyhjä, käytetään pelaamasi kartan todellista kaupunkia. Paikkahaku: Open-Meteo.com, perustuu GeoNames-tietokantaan (CC BY 4.0)"

@@ -47,3 +47,36 @@ words:
   light snow: slabé sněžení
   heavy snow: husté sněžení
   "{sky}, {range}": "{sky}, {range}"
+  clear: jasno
+  mostly clear: skoro jasno
+  overcast: zataženo
+  fog: mlha
+  freezing fog: mrznoucí mlha
+  light drizzle: slabé mrholení
+  drizzle: mrholení
+  freezing drizzle: mrznoucí mrholení
+  light rain: slabý déšť
+  heavy rain: silný déšť
+  freezing rain: mrznoucí déšť
+  snow: sněžení
+  light showers: slabé přeháňky
+  showers: přeháňky
+  heavy showers: silné přeháňky
+  a thunderstorm: bouřka
+  a thunderstorm with hail: bouřka s kroupami
+  "{town}, {hour}": "{town}, {hour}"
+  Today {range}: Dnes {range}
+  Wind {speed}, gusts {gusts}: Vítr {speed}, nárazy {gusts}
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}: {sky}, {range}. Data o počasí: Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: "Data o počasí: Open-Meteo.com (CC BY 4.0), upraveno"
+  "Rolled: the real weather needs the game on your own clock": "Hozeno kostkami: skutečné počasí vyžaduje hru podle skutečného času"
+  "Rolled: no town for the real weather, in Settings": "Hozeno kostkami: v Nastavení chybí město pro skutečné počasí"
+  "Rolled: no town found by that name": "Hozeno kostkami: žádné město s tímto názvem"
+  "Rolled: Open-Meteo does not answer": "Hozeno kostkami: Open-Meteo neodpovídá"
+  weather-source: zdroj počasí
+  where the weather comes from: z hodu kostkami, nebo ze skutečného města
+  rolled each dawn, by the season: hod při každém svítání, podle ročního období
+  real town: skutečné město
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": "aktuální počasí v zadaném městě ze služby Open-Meteo: ta vidí tvou IP adresu a toto město, uvádí, že záznamy maže po 90 dnech, a zdarma je jen pro nekomerční využití. Vyžaduje hru podle skutečného času"
+  weather-town: město
+  the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0): "město, jehož počasí se zobrazuje; když zůstane prázdné, použije se skutečné město mapy, na které se hraje. Vyhledávání míst: Open-Meteo.com, na základě GeoNames (CC BY 4.0)"

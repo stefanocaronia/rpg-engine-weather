@@ -47,3 +47,36 @@ words:
   light snow: ελαφριά χιονόπτωση
   heavy snow: πυκνή χιονόπτωση
   "{sky}, {range}": "{sky}, {range}"
+  clear: αίθριος
+  mostly clear: σχεδόν αίθριος
+  overcast: πλήρης συννεφιά
+  fog: ομίχλη
+  freezing fog: παγωμένη ομίχλη
+  light drizzle: ασθενής ψιχάλα
+  drizzle: ψιχάλα
+  freezing drizzle: παγωμένη ψιχάλα
+  light rain: ασθενής βροχή
+  heavy rain: δυνατή βροχή
+  freezing rain: παγωμένη βροχή
+  snow: χιόνι
+  light showers: ασθενείς μπόρες
+  showers: μπόρες
+  heavy showers: δυνατές μπόρες
+  a thunderstorm: καταιγίδα
+  a thunderstorm with hail: καταιγίδα με χαλάζι
+  "{town}, {hour}": "{town}, {hour}"
+  Today {range}: Σήμερα {range}
+  Wind {speed}, gusts {gusts}: Άνεμος {speed}, ριπές {gusts}
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}: {sky}, {range}. Δεδομένα καιρού από το Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: Δεδομένα καιρού από το Open-Meteo.com (CC BY 4.0), προσαρμοσμένα
+  "Rolled: the real weather needs the game on your own clock": "Με ρίψη: ο πραγματικός καιρός θέλει το παιχνίδι στη δική σου ώρα"
+  "Rolled: no town for the real weather, in Settings": "Με ρίψη: λείπει η πόλη για τον πραγματικό καιρό, στις Ρυθμίσεις"
+  "Rolled: no town found by that name": "Με ρίψη: δεν βρέθηκε πόλη με αυτό το όνομα"
+  "Rolled: Open-Meteo does not answer": "Με ρίψη: το Open-Meteo δεν απαντά"
+  weather-source: προέλευση καιρού
+  where the weather comes from: από τα ζάρια ή από μια πραγματική πόλη
+  rolled each dawn, by the season: με ρίψη κάθε αυγή, ανάλογα με την εποχή
+  real town: πραγματική πόλη
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": "ο πραγματικός καιρός της πόλης που γράφεις, από το Open-Meteo: βλέπει τη διεύθυνση IP σου και την πόλη αυτή, δηλώνει ότι διαγράφει τα αρχεία καταγραφής μετά από 90 ημέρες και είναι δωρεάν μόνο για μη εμπορική χρήση. Χρειάζεται παιχνίδι στη δική σου ώρα"
+  weather-town: πόλη
+  the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0): η πόλη της οποίας ο καιρός εμφανίζεται· αν μείνει κενό, η πραγματική πόλη του χάρτη όπου παίζεις. Αναζήτηση τοποθεσιών από το Open-Meteo.com, με βάση το GeoNames (CC BY 4.0)

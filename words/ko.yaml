@@ -47,3 +47,36 @@ words:
   light snow: 약한 눈
   heavy snow: 폭설
   "{sky}, {range}": "{sky}, {range}"
+  clear: 맑음
+  mostly clear: 대체로 맑음
+  overcast: 흐림
+  fog: 안개
+  freezing fog: 어는 안개
+  light drizzle: 약한 이슬비
+  drizzle: 이슬비
+  freezing drizzle: 어는 이슬비
+  light rain: 약한 비
+  heavy rain: 강한 비
+  freezing rain: 어는비
+  snow: 눈
+  light showers: 약한 소나기
+  showers: 소나기
+  heavy showers: 강한 소나기
+  a thunderstorm: 뇌우
+  a thunderstorm with hail: 우박을 동반한 뇌우
+  "{town}, {hour}": "{town}, {hour}"
+  Today {range}: 오늘 {range}
+  Wind {speed}, gusts {gusts}: 바람 {speed}, 돌풍 {gusts}
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}: {sky}, {range}. 날씨 데이터: Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: "날씨 데이터: Open-Meteo.com (CC BY 4.0), 수정하여 사용"
+  "Rolled: the real weather needs the game on your own clock": "굴림으로 정함: 실제 날씨를 쓰려면 게임이 내 시계를 따라야 해요"
+  "Rolled: no town for the real weather, in Settings": "굴림으로 정함: 설정에 실제 날씨를 볼 도시가 없어요"
+  "Rolled: no town found by that name": "굴림으로 정함: 그 이름의 도시를 찾을 수 없어요"
+  "Rolled: Open-Meteo does not answer": "굴림으로 정함: Open-Meteo가 응답하지 않아요"
+  weather-source: 날씨 출처
+  where the weather comes from: 날씨를 가져오는 곳
+  rolled each dawn, by the season: 새벽마다 계절에 따라 굴림
+  real town: 실제 도시
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": 입력한 도시의 실제 날씨를 Open-Meteo에서 가져와요. Open-Meteo는 내 IP 주소와 그 도시를 확인할 수 있고, 로그를 90일 후 삭제한다고 밝히며, 비상업적 용도로만 무료예요. 게임이 내 시계를 따라야 해요
+  weather-town: 도시
+  the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0): "날씨를 볼 도시예요. 비워 두면 플레이 중인 지도의 실제 도시를 사용해요. 장소 검색: Open-Meteo.com, GeoNames 기반 (CC BY 4.0)"

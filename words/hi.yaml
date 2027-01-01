@@ -47,3 +47,36 @@ words:
   light snow: हल्की बर्फ़बारी
   heavy snow: भारी बर्फ़बारी
   "{sky}, {range}": "{sky}, {range}"
+  clear: साफ़ आसमान
+  mostly clear: लगभग साफ़ आसमान
+  overcast: घने बादल
+  fog: कोहरा
+  freezing fog: जमाने वाला कोहरा
+  light drizzle: हल्की बूँदाबाँदी
+  drizzle: बूँदाबाँदी
+  freezing drizzle: जमाने वाली बूँदाबाँदी
+  light rain: हल्की बारिश
+  heavy rain: तेज़ बारिश
+  freezing rain: जमाने वाली बारिश
+  snow: बर्फ़बारी
+  light showers: हल्की बौछारें
+  showers: बौछारें
+  heavy showers: तेज़ बौछारें
+  a thunderstorm: आँधी-तूफ़ान
+  a thunderstorm with hail: आँधी-तूफ़ान और ओले
+  "{town}, {hour}": "{town}, {hour}"
+  Today {range}: आज {range}
+  Wind {speed}, gusts {gusts}: हवा {speed}, झोंके {gusts}
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}: {sky}, {range}। मौसम का डेटा: Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: "मौसम का डेटा: Open-Meteo.com (CC BY 4.0), बदलाव सहित"
+  "Rolled: the real weather needs the game on your own clock": "रोल से तय: असली मौसम के लिए खेल का आपके अपने समय पर चलना ज़रूरी है"
+  "Rolled: no town for the real weather, in Settings": "रोल से तय: सेटिंग्स में असली मौसम के लिए कोई शहर नहीं है"
+  "Rolled: no town found by that name": "रोल से तय: इस नाम का कोई शहर नहीं मिला"
+  "Rolled: Open-Meteo does not answer": "रोल से तय: Open-Meteo से जवाब नहीं मिल रहा"
+  weather-source: मौसम का स्रोत
+  where the weather comes from: मौसम कहाँ से आता है
+  rolled each dawn, by the season: हर भोर ऋतु के अनुसार रोल
+  real town: असली शहर
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": "आपके बताए शहर का असली मौसम, Open-Meteo से: उसे आपका IP पता और वह शहर दिखता है, उसके अनुसार वह अपने लॉग 90 दिन बाद मिटा देता है, और वह सिर्फ़ गैर-व्यावसायिक उपयोग के लिए मुफ़्त है। इसके लिए खेल का आपके अपने समय पर चलना ज़रूरी है"
+  weather-town: शहर
+  the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0): "वह शहर जिसका मौसम दिखाना है; खाली छोड़ने पर, उस नक्शे का असली शहर जिसमें आप खेलते हैं। जगह की खोज: Open-Meteo.com, GeoNames (CC BY 4.0) पर आधारित"

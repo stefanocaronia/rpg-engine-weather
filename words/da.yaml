@@ -47,3 +47,36 @@ words:
   light snow: let sne
   heavy snow: kraftigt snefald
   "{sky}, {range}": "{sky}, {range}"
+  clear: klart
+  mostly clear: næsten klart
+  overcast: gråvejr
+  fog: tåge
+  freezing fog: rimtåge
+  light drizzle: let støvregn
+  drizzle: støvregn
+  freezing drizzle: isslag med støvregn
+  light rain: let regn
+  heavy rain: kraftig regn
+  freezing rain: isslag
+  snow: sne
+  light showers: lette byger
+  showers: byger
+  heavy showers: kraftige byger
+  a thunderstorm: tordenvejr
+  a thunderstorm with hail: tordenvejr med hagl
+  "{town}, {hour}": "{town}, {hour}"
+  Today {range}: I dag {range}
+  Wind {speed}, gusts {gusts}: Vind {speed}, vindstød {gusts}
+  "{town}: {sky}, {range}. Weather data by Open-Meteo.com": "{town}: {sky}, {range}. Vejrdata fra Open-Meteo.com"
+  Weather data by Open-Meteo.com (CC BY 4.0), adapted: Vejrdata fra Open-Meteo.com (CC BY 4.0), bearbejdet
+  "Rolled: the real weather needs the game on your own clock": "Slået med terninger: det rigtige vejr kræver, at spillet følger dit eget ur"
+  "Rolled: no town for the real weather, in Settings": "Slået med terninger: der mangler en by til det rigtige vejr i Indstillinger"
+  "Rolled: no town found by that name": "Slået med terninger: ingen by fundet med det navn"
+  "Rolled: Open-Meteo does not answer": "Slået med terninger: Open-Meteo svarer ikke"
+  weather-source: Hvor vejret kommer fra
+  where the weather comes from: fra terningerne eller fra en rigtig by
+  rolled each dawn, by the season: slås ved hvert daggry efter årstiden
+  real town: Rigtig by
+  "the real weather of the town you name, from Open-Meteo: it sees your IP address and that town, says it deletes its logs after 90 days, and is free for non-commercial use only. It needs a game on your own clock": "det rigtige vejr lige nu i den by, du angiver, fra Open-Meteo: tjenesten ser din IP-adresse og den by, oplyser, at den sletter sine logfiler efter 90 dage, og er kun gratis til ikke-kommerciel brug. Det kræver et spil, der følger dit eget ur"
+  weather-town: By
+  the town whose weather it is; empty, the real city of the map you play in. Place search by Open-Meteo.com, based on GeoNames (CC BY 4.0): byen, hvis vejr vises; tomt felt giver den virkelige by for det kort, du spiller på. Stedsøgning fra Open-Meteo.com, baseret på GeoNames (CC BY 4.0)
